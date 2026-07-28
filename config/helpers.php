@@ -597,9 +597,10 @@ function ensure_nkk_schema(): void
     ");
 
     // Migrasi data lama pengurus ke anggota gabungan bila belum ada.
-    $pengurusRows = $pdo->query("SELECT * FROM pengurus")->fetchAll();
-    if ($pengurusRows) {
-        foreach ($pengurusRows as $p) {
+    try {
+        $pengurusRows = $pdo->query("SELECT * FROM pengurus")->fetchAll();
+        if ($pengurusRows) {
+            foreach ($pengurusRows as $p) {
             $parsed = parse_class_and_jurusan((string) $p['kelas']);
             $nis = trim((string) ($p['nis'] ?? ''));
             if ($nis !== '') {
@@ -697,11 +698,15 @@ function ensure_nkk_schema(): void
                         'id' => $anggotaId
                     ]);
                 }
+                }
             }
+            // Hapus/rename tabel pengurus lama agar migrasi ini tidak berjalan berulang-ulang
+            $pdo->exec("RENAME TABLE pengurus TO pengurus_migrated_backup");
         }
+    } catch (Throwable $e) {
+        // Abaikan jika tabel tidak ada
     }
 }
-
 function import_anggota_md(string $path): array
 {
     $rows = parse_anggota_markdown($path);

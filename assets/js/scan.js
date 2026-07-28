@@ -13,6 +13,7 @@
     const startBtn = document.getElementById('startScan');
     const stopBtn = document.getElementById('stopScan');
     const mirrorBtn = document.getElementById('mirrorScan');
+    const switchCameraBtn = document.getElementById('switchCameraScan');
     const cameraState = document.getElementById('cameraState');
     const cameraDot = document.getElementById('cameraDot');
     const popupHost = document.getElementById('scanPopupHost');
@@ -689,6 +690,16 @@
     mirrorBtn?.addEventListener('click', () => {
         video.classList.toggle('is-mirrored');
         addLog(video.classList.contains('is-mirrored') ? 'Mirror ON' : 'Mirror OFF');
+    });
+
+    switchCameraBtn?.addEventListener('click', async () => {
+        if (!cameraSelect || cameraSelect.options.length <= 1) {
+            addLog('Hanya 1 kamera tersedia', 'warning');
+            return;
+        }
+        const nextIndex = (cameraSelect.selectedIndex + 1) % cameraSelect.options.length;
+        cameraSelect.selectedIndex = nextIndex;
+        cameraSelect.dispatchEvent(new Event('change'));
     });
 
     manualSubmit?.addEventListener('click', () => {

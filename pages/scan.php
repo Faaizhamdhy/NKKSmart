@@ -22,8 +22,11 @@ declare(strict_types=1);
                 <button id="stopScan" class="btn scan-main-btn scan-icon-btn" type="button" title="Stop Scan" aria-label="Stop Scan">
                     <i class="fa-solid fa-stop"></i>
                 </button>
-                <button id="mirrorScan" class="btn scan-main-btn scan-icon-btn" type="button" title="Mirror / Ganti Kamera" aria-label="Mirror atau Ganti Kamera">
+                <button id="mirrorScan" class="btn scan-main-btn scan-icon-btn" type="button" title="Mirror Video" aria-label="Mirror Video">
                     <i class="fa-solid fa-rotate"></i>
+                </button>
+                <button id="switchCameraScan" class="btn scan-main-btn scan-icon-btn" type="button" title="Ganti Kamera (Depan/Belakang)" aria-label="Ganti Kamera">
+                    <i class="fa-solid fa-camera-rotate"></i>
                 </button>
             </div>
         </div>
