@@ -1,0 +1,8 @@
+[09-May-2026 13:47:08 UTC] PHP Warning:  mysqli_connect(): php_network_getaddresses: getaddrinfo for mysql_db failed: Name or service not known in /home/zeoststo/public_html/NKKSmart/config/koneksi.php on line 9
+[09-May-2026 13:47:08 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: php_network_getaddresses: getaddrinfo for mysql_db failed: Name or service not known in /home/zeoststo/public_html/NKKSmart/config/koneksi.php:9
+Stack trace:
+#0 /home/zeoststo/public_html/NKKSmart/config/koneksi.php(9): mysqli_connect()
+#1 /home/zeoststo/public_html/NKKSmart/config/db.php(4): require_once('/home/zeoststo/...')
+#2 /home/zeoststo/public_html/NKKSmart/api/scan_absen.php(4): require_once('/home/zeoststo/...')
+#3 {main}
+  thrown in /home/zeoststo/public_html/NKKSmart/config/koneksi.php on line 9
